@@ -11,9 +11,11 @@ shape:
 cli:
   env_prefix: CONFLUENCE
   extensions: ["codapact_confluence._docformat:extension"]
+  skill: {path: skills/codapact-confluence}
   auth:
     basic:
       check: getSpaces
+      labels: {username: Atlassian email, secret: API token}   # not the account password
       docs: >-
         Use your Atlassian account email as the username and an API token as the password
         (create one at https://id.atlassian.com/manage-profile/security/api-tokens).
@@ -27,6 +29,9 @@ cli:
         cookies: [tenant.session.token]
         headers: {X-Atlassian-Token: no-check}
         signin_hosts: ["id.atlassian.com", "*.okta.com"]
+        # id.atlassian.com refuses passwords typed by automation (an edge bot screen), so
+        # the person types it; codapact fills in the email and waits.
+        password_entry: person
 readme:
   name: Confluence Cloud
   docs: https://developer.atlassian.com/cloud/confluence/rest/v2/
@@ -50,9 +55,10 @@ readme:
         `https://your-site.atlassian.net`. An API token is preferred: `codapact-confluence auth login
         --scheme basic` with your Atlassian email and a token from
         https://id.atlassian.com/manage-profile/security/api-tokens. Where API tokens are
-        disabled, `codapact-confluence auth login --scheme session` opens a browser window for
-        single sign-on, saves the session cookies in your keyring, and renews them without a
-        window until your identity provider asks for you again. Browser sign-in needs Chrome,
+        disabled, `codapact-confluence auth login --scheme session` opens a browser window: the
+        CLI fills in your email and you type your password and any second factor yourself. The
+        session cookies go to your keyring and are renewed without a window until your identity
+        provider asks for you again. Browser sign-in needs Chrome,
         Edge or `playwright install chromium`.
 targets:
   - {name: python, output: gen/python, options: {package: codapact_confluence, distribution: codapact-confluence, include: {_docformat.py: handlers/docformat.py}}}
