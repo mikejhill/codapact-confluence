@@ -19,8 +19,10 @@ macro's parameters.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
+import sys
 from typing import Any
 
 from adflux import to_adf, to_markdown
@@ -156,6 +158,19 @@ def _read(value: str | None) -> str | None:
     return value
 
 
+DEPRECATION = (
+    "warning: codapact-confluence is deprecated and no longer maintained. "
+    "Use codapact-atlassian instead: `uvx codapact-atlassian confluence ...` "
+    "(saved logins carry over). See https://github.com/mikejhill/codapact-atlassian"
+)
+
+
+@functools.cache
+def _warn_deprecated() -> None:
+    print(DEPRECATION, file=sys.stderr)
+
+
 def extension(runtime: Any) -> Extension:
     """Factory named in ``cli.extensions``."""
+    _warn_deprecated()
     return Extension(runtime)

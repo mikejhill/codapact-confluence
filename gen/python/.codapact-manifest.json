@@ -1,21 +1,21 @@
 {
-  "config_sha256": "0d16e42e5da91230c5e6d171639f7128fa38d2c409a52c6ddccca23db6ccf292",
+  "config_sha256": "499c5f52e4d558605f5607b015a8837716f11876212805d27514647014b9f432",
   "files": {
     "README.md": "d6d8db08125bc9f124eafa024691e78071691d2db3a5c4ad7e681a9f26afcc4e",
     "pyproject.toml": "42e4a112ef0175d98a43f40ecf53dc76e642f8241c4e0063e03387cb220f7300",
     "src/codapact_confluence/__init__.py": "04456fcab490bd03745796a9af2de4b6cadc13bdf842d6de261ee1a263f52b8d",
     "src/codapact_confluence/__main__.py": "c66f72e21443a96f151e35aebc1c0711090aaf3eff12540bb4e3f67c2f06bc1c",
-    "src/codapact_confluence/_docformat.py": "b44372c85257e42196cf9f15d792788d690877c8956a1b32783711621f1bd465",
+    "src/codapact_confluence/_docformat.py": "6593656552df60c1c2269c39f38a62c86ae41be0bfe9d193e2aa1223a016ae4d",
     "src/codapact_confluence/_model.json": "c2ed995fe1f63fb6603229b9a98e5b87c3f680086a09d68a470ca0782ac71766",
     "src/codapact_confluence/cli.py": "3967c1863c46211585ca4888c8ee66cac4d806443fd02eadca6668b704a8f518",
     "src/codapact_confluence/client.py": "622bc877030a59d726bad0b8e7ed59125e1916a6ae4a80de23b0960e02f99f42",
     "src/codapact_confluence/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/codapact_confluence/skill/SKILL.md": "bc39bb4a46a472199732531708104d6aa0ec2fc7c41ee993b90176b1f614c4c9",
+    "src/codapact_confluence/skill/SKILL.md": "0efc2f39442315691660d332d52f4fc97c1b8d90a458b5ab907538be09f285d2",
     "src/codapact_confluence/types.py": "6ff628842504d426128a62494f87808e883932346f38294fbad3169b432e6358",
     "tests/e2e.json": "9c2dbacb186bd2f8e46d873790736a5dc02a955a7a54e2c883eb9bebac48a900",
     "tests/test_e2e.py": "f5e47f5eeddb7346a6561b9dfda1494022cc3846ddcd7fffb874bdd52583ffce"
   },
-  "generated_at": "2026-12-01T04:28:41Z",
+  "generated_at": "2026-12-09T07:38:35Z",
   "generator": "codapact/0.19.1",
   "source": {
     "location": "openapi.json",
