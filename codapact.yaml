@@ -63,4 +63,3 @@ readme:
 targets:
   - {name: python, output: gen/python, options: {package: codapact_confluence, distribution: codapact-confluence, include: {_docformat.py: handlers/docformat.py}}}
   - {name: python-cli, output: gen/python}
-  - {name: python-readme, output: .}

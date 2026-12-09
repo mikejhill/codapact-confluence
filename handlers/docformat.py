@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from typing import Any
 
 from adflux import to_adf, to_markdown
@@ -156,6 +157,18 @@ def _read(value: str | None) -> str | None:
     return value
 
 
+DEPRECATION = (
+    "warning: codapact-confluence is deprecated and no longer maintained. "
+    "Use codapact-atlassian instead: `uvx codapact-atlassian confluence ...` "
+    "(saved logins carry over). See https://github.com/mikejhill/codapact-atlassian"
+)
+_warned = False
+
+
 def extension(runtime: Any) -> Extension:
     """Factory named in ``cli.extensions``."""
+    global _warned
+    if not _warned:
+        _warned = True
+        print(DEPRECATION, file=sys.stderr)
     return Extension(runtime)
